@@ -15,6 +15,7 @@ final class ItemUpdaterFactory
             ItemName::AGED_BRIE => new AgedBrieUpdater(),
             ItemName::BACKSTAGE_PASS => new BackstagePassUpdater(),
             ItemName::SULFURAS => new SulfurasUpdater(),
+            ItemName::CONJURED => new ConjuredItemUpdater(),
             default => new NormalItemUpdater(),
         };
     }
