@@ -25,6 +25,17 @@ abstract class AbstractItemUpdater implements ItemUpdater
         }
     }
 
+    protected function degrade(Item $item, int $amount): void
+    {
+        $this->decreaseQuality($item, $amount);
+
+        $this->age($item);
+
+        if ($this->isExpired($item)) {
+            $this->decreaseQuality($item, $amount);
+        }
+    }
+
     protected function age(Item $item): void
     {
         $item->sellIn = $item->sellIn - 1;

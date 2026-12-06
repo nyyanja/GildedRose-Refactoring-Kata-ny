@@ -12,12 +12,6 @@ final class ConjuredItemUpdater extends AbstractItemUpdater
 
     public function update(Item $item): void
     {
-        $this->decreaseQuality($item, self::DEGRADATION);
-
-        $this->age($item);
-
-        if ($this->isExpired($item)) {
-            $this->decreaseQuality($item, self::DEGRADATION);
-        }
+        $this->degrade($item, self::DEGRADATION);
     }
 }
