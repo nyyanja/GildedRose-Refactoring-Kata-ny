@@ -19,6 +19,16 @@ export abstract class AbstractItemUpdater implements ItemUpdater {
     }
   }
 
+  protected degrade(item: Item, amount: number): void {
+    this.decreaseQuality(item, amount);
+
+    this.age(item);
+
+    if (this.isExpired(item)) {
+      this.decreaseQuality(item, amount);
+    }
+  }
+
   protected age(item: Item): void {
     item.sellIn = item.sellIn - 1;
   }
