@@ -1,3 +1,5 @@
+import { ItemName } from './item-name';
+
 export class Item {
   name: string;
   sellIn: number;
@@ -9,10 +11,6 @@ export class Item {
     this.quality = quality;
   }
 }
-
-const AGED_BRIE = 'Aged Brie';
-const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert';
-const SULFURAS = 'Sulfuras, Hand of Ragnaros';
 
 const MIN_QUALITY = 0;
 const MAX_QUALITY = 50;
@@ -101,14 +99,14 @@ export class GildedRose {
   }
 
   private isAgedBrie(item: Item): boolean {
-    return item.name === AGED_BRIE;
+    return item.name === ItemName.AGED_BRIE;
   }
 
   private isBackstagePass(item: Item): boolean {
-    return item.name === BACKSTAGE_PASS;
+    return item.name === ItemName.BACKSTAGE_PASS;
   }
 
   private isSulfuras(item: Item): boolean {
-    return item.name === SULFURAS;
+    return item.name === ItemName.SULFURAS;
   }
 }
