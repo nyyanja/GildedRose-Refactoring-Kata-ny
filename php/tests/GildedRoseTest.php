@@ -100,7 +100,7 @@ class GildedRoseTest extends TestCase
     /**
      * @dataProvider conjuredProvider
      */
-    public function testConjuredItemsCurrentlyBehaveLikeNormalItems(int $sellIn, int $quality, int $expectedSellIn, int $expectedQuality): void
+    public function testConjuredItemsDegradeTwiceAsFast(int $sellIn, int $quality, int $expectedSellIn, int $expectedQuality): void
     {
         $item = $this->update(new Item(self::CONJURED, $sellIn, $quality));
 
@@ -110,8 +110,10 @@ class GildedRoseTest extends TestCase
     public static function conjuredProvider(): array
     {
         return [
-            'currently behaves like a normal item' => [10, 20, 9, 19],
-            'currently behaves like an expired normal item' => [0, 20, -1, 18],
+            'degrades twice as fast' => [10, 20, 9, 18],
+            'degrades twice as fast when expired' => [0, 20, -1, 16],
+            'quality never goes below zero' => [10, 1, 9, 0],
+            'expired stops at zero' => [0, 3, -1, 0],
         ];
     }
 
