@@ -6,10 +6,6 @@ namespace GildedRose;
 
 final class GildedRose
 {
-    private const AGED_BRIE = 'Aged Brie';
-    private const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert';
-    private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
-
     private const MIN_QUALITY = 0;
     private const MAX_QUALITY = 50;
 
@@ -105,16 +101,16 @@ final class GildedRose
 
     private function isAgedBrie(Item $item): bool
     {
-        return $item->name === self::AGED_BRIE;
+        return $item->name === ItemName::AGED_BRIE;
     }
 
     private function isBackstagePass(Item $item): bool
     {
-        return $item->name === self::BACKSTAGE_PASS;
+        return $item->name === ItemName::BACKSTAGE_PASS;
     }
 
     private function isSulfuras(Item $item): bool
     {
-        return $item->name === self::SULFURAS;
+        return $item->name === ItemName::SULFURAS;
     }
 }
