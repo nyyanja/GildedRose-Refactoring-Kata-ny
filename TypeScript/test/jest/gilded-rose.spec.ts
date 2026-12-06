@@ -118,4 +118,21 @@ describe('Gilded Rose', () => {
     expectItem(sulfuras, 10, 80);
     expectItem(backstage, 4, 23);
   });
+
+  it('updates items across several days', () => {
+    const normal = new Item('+5 Dexterity Vest', 2, 10);
+    const brie = new Item(AGED_BRIE, 1, 0);
+    const sulfuras = new Item(SULFURAS, 5, 80);
+    const backstage = new Item(BACKSTAGE_PASS, 5, 20);
+
+    const gildedRose = new GildedRose([normal, brie, sulfuras, backstage]);
+    gildedRose.updateQuality();
+    gildedRose.updateQuality();
+    gildedRose.updateQuality();
+
+    expectItem(normal, -1, 6);
+    expectItem(brie, -2, 5);
+    expectItem(sulfuras, 5, 80);
+    expectItem(backstage, 2, 29);
+  });
 });
