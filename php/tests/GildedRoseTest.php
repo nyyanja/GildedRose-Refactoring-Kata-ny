@@ -148,6 +148,24 @@ class GildedRoseTest extends TestCase
         $this->assertItem(4, 23, $backstage);
     }
 
+    public function testItemsAreUpdatedAcrossSeveralDays(): void
+    {
+        $normal = new Item('+5 Dexterity Vest', 2, 10);
+        $brie = new Item(self::AGED_BRIE, 1, 0);
+        $sulfuras = new Item(self::SULFURAS, 5, 80);
+        $backstage = new Item(self::BACKSTAGE_PASS, 5, 20);
+
+        $gildedRose = new GildedRose([$normal, $brie, $sulfuras, $backstage]);
+        $gildedRose->updateQuality();
+        $gildedRose->updateQuality();
+        $gildedRose->updateQuality();
+
+        $this->assertItem(-1, 6, $normal);
+        $this->assertItem(-2, 5, $brie);
+        $this->assertItem(5, 80, $sulfuras);
+        $this->assertItem(2, 29, $backstage);
+    }
+
     private function update(Item $item): Item
     {
         $items = [$item];
