@@ -10,9 +10,9 @@ Install dependencies
 npm install
 ```
 
-## Run the unit tests from the Command-Line
+## Run the unit tests
 
-There are two unit test frameworks to choose from, Jest and Mocha.
+The reference suite uses Jest:
 
 ```sh
 npm run test:jest
@@ -24,12 +24,32 @@ To run all tests in watch mode
 npm run test:jest:watch
 ```
 
-Mocha
+Type checking:
 
 ```sh
-npm run test:mocha
+npx tsc --noEmit --skipLibCheck
 ```
 
+## Architecture
+
+The quality rules are split by item type:
+
+- `GildedRose` iterates over the inventory;
+- `ItemUpdaterFactory` selects an updater from the item name;
+- each updater implements the `ItemUpdater` contract and owns one behaviour;
+- `AbstractItemUpdater` contains the shared quality helpers and limits.
+
+`Item` is defined in `app/gilded-rose.ts` and is intentionally unchanged. Its public fields
+are still updated by the updater classes.
+
+## Behaviour
+
+- Normal items lose 1 quality per day, then 2 per day once expired.
+- Aged Brie gains 1 quality per day, then 2 per day once expired.
+- Sulfuras never changes.
+- Backstage passes gain 1, 2 or 3 quality depending on the remaining days, then drop to 0
+  after the concert.
+- Conjured items lose 2 quality per day, then 4 per day once expired.
 
 ## Run the TextTest fixture from the Command-Line
 
@@ -40,18 +60,7 @@ npx ts-node test/golden-master-text-test.ts
 ```
 
 Or with number of days as args:
+
 ```sh
 npx ts-node test/golden-master-text-test.ts 10
 ```
-
-You should make sure the command shown above works when you execute it in a terminal before trying to use TextTest (see below).
-
-
-## Run the TextTest approval test that comes with this project
-
-There are instructions in the [TextTest Readme](../texttests/README.md) for setting up TextTest. You will need to specify the Python executable and interpreter in [config.gr](../texttests/config.gr). Uncomment these lines:
-
-    executable:${TEXTTEST_HOME}/python/texttest_fixture.py
-    interpreter:python
-
-
