@@ -45,16 +45,39 @@ The project uses composer to install:
 
 ## Folders
 
-- `src` - contains the two classes:
-    - `Item.php` - this class should not be changed
-    - `GildedRose.php` - this class needs to be refactored, and the new feature added
+- `src` - application code
+    - `Item.php` - data class, intentionally unchanged
+    - `GildedRose.php` - updates every item in the inventory
+    - `ItemName.php` - known item names
+    - `Updater/` - one updater class per item type and the factory that selects it
 - `tests` - contains the tests
-    - `GildedRoseTest.php` - starter test.
+    - `GildedRoseTest.php` - characterisation tests for every item type
         - Tip: ApprovalTests has been included as a dev dependency, see the PHP version of
           the [Theatrical Players Refactoring Kata](https://github.com/emilybache/Theatrical-Players-Refactoring-Kata/)
           for an example
 - `Fixture`
     - `texttest_fixture.php` this could be used by an ApprovalTests, or run from the command line
+
+## Architecture
+
+The quality rules are split by item type:
+
+- `GildedRose` iterates over the inventory;
+- `ItemUpdaterFactory` selects an updater from the item name;
+- each updater implements the `ItemUpdater` contract and owns one behaviour;
+- `AbstractItemUpdater` contains the shared quality helpers and limits.
+
+`Item` is never modified by the refactoring. Its public fields are still updated by the
+updater classes.
+
+## Behaviour
+
+- Normal items lose 1 quality per day, then 2 per day once expired.
+- Aged Brie gains 1 quality per day, then 2 per day once expired.
+- Sulfuras never changes.
+- Backstage passes gain 1, 2 or 3 quality depending on the remaining days, then drop to 0
+  after the concert.
+- Conjured items lose 2 quality per day, then 4 per day once expired.
 
 ## Fixture
 
