@@ -47,8 +47,10 @@ const backstagePassCases: Case[] = [
 ];
 
 const conjuredCases: Case[] = [
-  [10, 20, 9, 19],
-  [0, 20, -1, 18],
+  [10, 20, 9, 18],
+  [0, 20, -1, 16],
+  [10, 1, 9, 0],
+  [0, 3, -1, 0],
 ];
 
 const unknownItemCases: Case[] = [
@@ -90,7 +92,7 @@ describe('Gilded Rose', () => {
   });
 
   describe.each(conjuredCases)('conjured item (sellIn=%i, quality=%i)', (sellIn, quality, expectedSellIn, expectedQuality) => {
-    it(`currently behaves like a normal item and becomes (sellIn=${expectedSellIn}, quality=${expectedQuality})`, () => {
+    it(`degrades twice as fast and becomes (sellIn=${expectedSellIn}, quality=${expectedQuality})`, () => {
       const item = update(new Item(CONJURED, sellIn, quality));
 
       expectItem(item, expectedSellIn, expectedQuality);
